@@ -48,13 +48,9 @@ export default function Navbar({ theme, onToggleTheme }) {
   }, [])
 
   return (
-    <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b ${
-        scrolled ? 'bg-bg/90 backdrop-blur-md border-border-c/10 py-3' : 'bg-transparent border-transparent py-5'
-      }`}
-    >
+    <nav className={`ui-nav fixed top-0 left-0 w-full z-50 ${scrolled ? 'ui-nav-scrolled py-3' : 'py-4'}`}>
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4">
-        <a href="#home-section" className="text-2xl font-extrabold tracking-wider text-text shrink-0">
+        <a href="#home-section" className="text-xl sm:text-2xl font-extrabold tracking-tight text-text shrink-0">
           Jai <span className="text-gradient-gold">Kishan</span>
         </a>
 
@@ -62,13 +58,13 @@ export default function Navbar({ theme, onToggleTheme }) {
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button
             type="button"
-            className="text-text p-1"
+            className="text-text p-1.5 rounded-md hover:bg-surface2 transition-colors"
             aria-controls="ftco-nav"
             aria-expanded={open}
             aria-label="Toggle navigation"
             onClick={() => setOpen((o) => !o)}
           >
-            <Icon name={open ? 'times' : 'bars'} className="w-6 h-6" />
+            <Icon name={open ? 'times' : 'bars'} className="w-5 h-5" />
           </button>
         </div>
 
@@ -76,7 +72,7 @@ export default function Navbar({ theme, onToggleTheme }) {
           id="ftco-nav"
           className={`${
             open ? 'flex' : 'hidden'
-          } md:flex flex-col md:flex-row absolute md:static top-full left-0 w-full md:w-auto bg-bg md:bg-transparent border-t md:border-t-0 border-border-c/10 gap-2 md:gap-7 px-6 md:px-0 py-4 md:py-0 items-start md:items-center`}
+          } ui-nav-menu md:flex flex-col md:flex-row absolute md:static top-full left-0 w-full md:w-auto border-t md:border-t-0 gap-2 md:gap-7 px-6 md:px-0 py-4 md:py-0 items-start md:items-center`}
         >
           {links.map((link) => {
             const isActive = activeSection === link.href.substring(1)
@@ -85,10 +81,10 @@ export default function Navbar({ theme, onToggleTheme }) {
                 <a
                   href={link.href}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`block py-1 md:py-0.5 border-b-2 transition-colors font-medium text-sm sm:text-base ${
+                  className={`block py-1 md:py-0.5 border-b-2 transition-colors text-sm ${
                     isActive
-                      ? 'text-gold border-gold font-bold'
-                      : 'text-text/75 border-transparent hover:text-gold'
+                      ? 'ui-accent font-semibold border-[var(--ui-accent)]'
+                      : 'text-text/75 border-transparent font-medium hover:text-text'
                   }`}
                   onClick={() => setOpen(false)}
                 >

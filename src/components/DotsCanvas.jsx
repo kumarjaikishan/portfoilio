@@ -5,11 +5,11 @@ import { useEffect, useRef } from 'react'
 // particles stay legible against a cream background.
 const PALETTES = {
   dark: {
-    base: '255, 255, 255',
-    warm: '255, 205, 130',
-    cool: '196, 184, 255',
-    haloOuter: 'rgba(94, 234, 212, 0.72)',
-    haloInner: 'rgba(255, 255, 255, 0.92)',
+    base: '228, 228, 231',
+    warm: '245, 188, 92',
+    cool: '186, 200, 224',
+    haloOuter: 'rgba(45, 212, 191, 0.38)',
+    haloInner: 'rgba(244, 244, 245, 0.62)',
   },
   light: {
     base: '58, 44, 84',
@@ -34,6 +34,9 @@ export default function DotsCanvas({ theme = 'dark' }) {
   }, [theme])
 
   useEffect(() => {
+    // Light mode uses a crisp CSS architectural dot-grid paper backdrop (0% GPU)
+    if (theme === 'light') return
+
     const canvas = canvasRef.current
     if (!canvas) return
 
@@ -327,10 +330,13 @@ export default function DotsCanvas({ theme = 'dark' }) {
       window.removeEventListener('mousemove', handleMouseMove)
       document.removeEventListener('visibilitychange', handleVisibility)
     }
-  }, [])
+  }, [theme])
 
   return (
-    <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div
+      className="canvas-wrap fixed inset-0 z-0 overflow-hidden pointer-events-none opacity-65 transition-opacity duration-300"
+      aria-hidden="true"
+    >
       <canvas className="block w-full h-full" ref={canvasRef} />
     </div>
   )

@@ -41,9 +41,10 @@ const projects = [
 ]
 
 function ProjectRow({ project, index, onCopy }) {
-  const accentText = project.accent === 'gold' ? 'text-gold' : 'text-teal'
-  const accentBorder = project.accent === 'gold' ? 'border-gold' : 'border-teal'
-  const accentBg = project.accent === 'gold' ? 'bg-gold' : 'bg-teal'
+  const isTeal = project.accent === 'teal'
+  const accentText = isTeal ? 'ui-teal' : 'ui-accent'
+  const accentBorderStyle = { borderColor: isTeal ? 'var(--ui-teal)' : 'var(--ui-accent)' }
+  const accentBgStyle = { backgroundColor: isTeal ? 'var(--ui-teal)' : 'var(--ui-accent)' }
   const reversed = index % 2 === 1
 
   const info = (
@@ -60,37 +61,37 @@ function ProjectRow({ project, index, onCopy }) {
           <Icon name="externalLink" className="w-4 h-4" />
         </a>
       </h3>
-      <i className={`block mt-1 text-sm ${accentText}`}>{project.tagline}</i>
-      <p className="text-text/70 mt-3 leading-relaxed">{project.description}</p>
+      <p className={`mt-1 text-sm font-medium ${accentText}`}>{project.tagline}</p>
+      <p className="ui-secondary mt-3 leading-relaxed text-sm sm:text-base">{project.description}</p>
 
       <div className="flex flex-wrap gap-2 mt-4">
         {project.tech.map((t) => (
-          <span key={t} className="text-xs tracking-wide border border-border-c/20 text-text/70 rounded-full px-3 py-1">
+          <span key={t} className="ui-project-tag text-xs tracking-wide px-2.5 py-1">
             {t}
           </span>
         ))}
       </div>
 
       {project.demo && (
-        <div className="mt-4 text-xs text-text/60 space-y-1">
+        <div className="ui-demo-box inline-flex flex-col gap-1 mt-4 px-3.5 py-2.5 text-xs">
           <p className="flex items-center gap-2">
-            demo Id :- {project.demo.id}
+            <span>Demo ID: <span className="text-text font-medium">{project.demo.id}</span></span>
             <button
               type="button"
               onClick={() => onCopy(project.demo.id)}
               aria-label={`Copy ${project.name} demo email`}
-              className="p-0.5 text-text/60 hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+              className="p-0.5 ui-muted hover:text-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-accent)] rounded"
             >
               <Icon name="copy" className="w-3.5 h-3.5" />
             </button>
           </p>
           <p className="flex items-center gap-2">
-            password :- {project.demo.password}
+            <span>Password: <span className="text-text font-medium">{project.demo.password}</span></span>
             <button
               type="button"
               onClick={() => onCopy(project.demo.password)}
               aria-label={`Copy ${project.name} demo password`}
-              className="p-0.5 text-text/60 hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+              className="p-0.5 ui-muted hover:text-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-accent)] rounded"
             >
               <Icon name="copy" className="w-3.5 h-3.5" />
             </button>
@@ -107,7 +108,7 @@ function ProjectRow({ project, index, onCopy }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Visit ${project.name}`}
-        className="block relative z-20 bg-bg rounded-lg"
+        className="block relative z-20 rounded-xl"
       >
         <img
           src={project.image}
@@ -116,25 +117,27 @@ function ProjectRow({ project, index, onCopy }) {
           height={506}
           loading="lazy"
           decoding="async"
-          className={`w-full h-auto rounded-lg border-2 ${accentBorder} transition-transform duration-300 hover:scale-[1.02] relative z-20 bg-bg`}
+          className={`ui-project-img ${isTeal ? 'ui-project-img-teal' : ''} w-full h-auto relative z-20`}
         />
       </a>
     </div>
   )
 
   return (
-    <div className={`reveal relative flex flex-col md:flex-row items-center gap-6 py-14 ${reversed ? 'md:flex-row-reverse' : ''}`}>
+    <div className={`reveal relative flex flex-col md:flex-row items-center gap-8 py-14 ${reversed ? 'md:flex-row-reverse' : ''}`}>
       {/* Center Ring Indicator Dot */}
       <span
-        className={`hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full border-4 ${accentBorder} bg-bg z-30 shadow-lg`}
+        className="ui-timeline-dot hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full z-30"
+        style={accentBorderStyle}
         aria-hidden="true"
       ></span>
 
       {/* Horizontal Connector Line extending behind project image */}
       <div
-        className={`hidden md:block absolute top-1/2 -translate-y-1/2 h-[2px] ${accentBg} z-0 ${
+        className={`ui-timeline-connector hidden md:block absolute top-1/2 -translate-y-1/2 z-0 ${
           reversed ? 'right-1/2 w-1/4' : 'left-1/2 w-1/4'
         }`}
+        style={accentBgStyle}
         aria-hidden="true"
       ></div>
 
@@ -146,7 +149,7 @@ function ProjectRow({ project, index, onCopy }) {
 
 export default function Projects({ onCopy }) {
   return (
-    <section id="project-section" className="py-20 bg-transparent">
+    <section id="project-section" className="ui-band py-20">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeader
           title="Projects"
@@ -157,7 +160,7 @@ export default function Projects({ onCopy }) {
 
         <div className="relative mt-14">
           {/* Vertical central timeline line */}
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-text/20" aria-hidden="true"></div>
+          <div className="ui-timeline-spine hidden md:block absolute left-1/2 top-0 bottom-0 -translate-x-1/2" aria-hidden="true"></div>
 
           {projects.map((p, i) => (
             <ProjectRow key={p.name} project={p} index={i} onCopy={onCopy} />

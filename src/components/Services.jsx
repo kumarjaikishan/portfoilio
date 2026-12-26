@@ -35,18 +35,18 @@ export default function Services() {
           align="center"
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-4">
           {services.map((s, i) => (
             <div
               key={s.title}
-              className="reveal glass-card rounded-2xl p-7 hover:border-gold/40 hover:-translate-y-1.5 transition-all duration-300 group"
+              className="reveal ui-card ui-card-hover p-6 group"
               style={{ '--reveal-delay': `${i * 60}ms` }}
             >
-              <div className="w-14 h-14 rounded-xl bg-gold-gradient flex items-center justify-center text-inkfixed mb-6 shadow-md shadow-gold/20 group-hover:scale-110 transition-transform duration-300">
-                <Icon name={s.icon} className="w-6 h-6" />
+              <div className="ui-icon-well w-12 h-12 flex items-center justify-center mb-5 group-hover:scale-105">
+                <Icon name={s.icon} className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-text mb-2">{s.title}</h3>
-              <p className="text-text/65 text-sm leading-relaxed">{s.body}</p>
+              <h3 className="text-base font-semibold text-text mb-2">{s.title}</h3>
+              <p className="ui-secondary text-sm leading-relaxed">{s.body}</p>
             </div>
           ))}
         </div>

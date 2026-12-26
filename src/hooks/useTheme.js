@@ -19,6 +19,9 @@ export default function useTheme() {
     root.classList.toggle('dark', theme === 'dark')
     root.classList.toggle('light', theme === 'light')
     window.localStorage.setItem(STORAGE_KEY, theme)
+    // Sync browser UI theme-color bar with the active mode
+    const metaTheme = document.querySelector('meta[name="theme-color"]')
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#fafafa' : '#09090b')
     // Notify anything (like the canvas) that isn't using React context
     window.dispatchEvent(new CustomEvent('themechange', { detail: theme }))
   }, [theme])

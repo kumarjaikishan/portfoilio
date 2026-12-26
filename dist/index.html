@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <link rel="icon" sizes="32x32" href="/assets/images/favicon.ico" />
-  <meta name="theme-color" content="#08080a" />
+  <meta name="theme-color" content="#09090b" />
 
   <!-- Theme initialization script (prevents flash of unstyled content) -->
   <script>
@@ -15,6 +15,8 @@
         var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
         document.documentElement.classList.add(theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#fafafa' : '#09090b');
       } catch (e) {}
     })();
   </script>
@@ -98,8 +100,8 @@
     href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <script type="module" crossorigin src="/assets/index-CiRID8JV.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-GGvzt6yf.css">
+  <script type="module" crossorigin src="/assets/index-CP0pnNle.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-dol9yFTJ.css">
 </head>
 
 <body>

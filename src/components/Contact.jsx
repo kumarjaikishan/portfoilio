@@ -5,13 +5,13 @@ const RESUME_URL =
   'https://raw.githubusercontent.com/kumarjaikishan/resume/main/Jai%20kishan%20Resume.pdf'
 
 const contactBoxes = [
-  { icon: 'mapPin', title: 'ADDRESS', body: <p>Bihar, India</p> },
+  { icon: 'mapPin', title: 'Address', body: <p>Bihar, India</p> },
   {
     icon: 'phone',
-    title: 'CONTACT NUMBER',
+    title: 'Contact Number',
     body: (
       <p>
-        <a href="tel:+918210539367" className="hover:text-gold transition-colors">
+        <a href="tel:+918210539367" className="hover:text-[var(--ui-accent)] transition-colors">
           +91 8210539367
         </a>
       </p>
@@ -19,10 +19,13 @@ const contactBoxes = [
   },
   {
     icon: 'send',
-    title: 'EMAIL ADDRESS',
+    title: 'Email Address',
     body: (
       <p>
-        <a href="mailto:kumar.jaikishan0@gmail.com" className="hover:text-gold transition-colors break-all">
+        <a
+          href="mailto:kumar.jaikishan0@gmail.com"
+          className="hover:text-[var(--ui-accent)] transition-colors break-all"
+        >
           kumar.jaikishan0@gmail.com
         </a>
       </p>
@@ -30,14 +33,14 @@ const contactBoxes = [
   },
   {
     icon: 'globe',
-    title: 'RESUME',
+    title: 'Resume',
     body: (
       <p>
         <a
           href={RESUME_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-gold transition-colors"
+          className="hover:text-[var(--ui-accent)] transition-colors"
         >
           Download CV
         </a>
@@ -64,33 +67,33 @@ export default function Contact({ onOpenModal }) {
           align="center"
         />
 
-        {/* 4 Column Contact Icons Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 mb-20">
+        {/* 4 Column Contact Cards Grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-16">
           {contactBoxes.map((box) => (
-            <div key={box.title} className="reveal text-center">
-              <div className="w-20 h-20 sm:w-28 sm:h-28 mx-auto rounded-full bg-surface2/90 flex items-center justify-center mb-4 sm:mb-6 text-gold border border-border-c/5 shadow-lg">
-                <Icon name={box.icon} className="w-6 h-6 sm:w-8 sm:h-8" />
+            <div key={box.title} className="reveal ui-card ui-card-hover p-6 text-center group">
+              <div className="ui-icon-well w-12 h-12 sm:w-14 sm:h-14 mx-auto flex items-center justify-center mb-4">
+                <Icon name={box.icon} className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <h4 className="font-bold uppercase tracking-wider text-text text-xs sm:text-base mb-2 sm:mb-3">
+              <h4 className="font-semibold uppercase tracking-wider text-text text-xs mb-2">
                 {box.title}
               </h4>
-              <div className="text-text/70 text-xs sm:text-base">{box.body}</div>
+              <div className="ui-secondary text-xs sm:text-sm">{box.body}</div>
             </div>
           ))}
         </div>
 
         {/* Question Prompt */}
         <div className="reveal text-center mb-12">
-          <h3 className="text-2xl sm:text-3xl font-bold mb-5">
-            Have a <span className="text-gold">Question?</span>
+          <h3 className="text-2xl sm:text-3xl font-bold text-text mb-5">
+            Have a <span className="ui-accent">Question?</span>
           </h3>
-          <button type="button" onClick={onOpenModal} className="btn-gold">
-            Click Here
+          <button type="button" onClick={onOpenModal} className="btn-primary">
+            Send a Message
           </button>
         </div>
 
         {/* Social Icons */}
-        <div className="reveal flex flex-wrap items-center justify-center gap-4 text-text/60">
+        <div className="reveal flex flex-wrap items-center justify-center gap-3 ui-muted text-sm">
           <span>Find me on</span>
           {socials.map((s) => (
             <a
@@ -99,7 +102,7 @@ export default function Contact({ onOpenModal }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={s.label}
-              className="w-10 h-10 rounded-full bg-surface border border-border-c/10 flex items-center justify-center hover:bg-gold hover:text-inkfixed hover:border-gold transition-colors"
+              className="ui-social-btn w-9 h-9 flex items-center justify-center"
             >
               <Icon name={s.icon} className="w-4 h-4" />
             </a>

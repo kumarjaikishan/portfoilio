@@ -70,27 +70,28 @@ Message: ${message.trim()}
 
   return (
     <div
-      className="fixed inset-0 z-[1000] bg-bg/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in"
+      className="ui-modal-backdrop fixed inset-0 z-[1000] flex items-center justify-center p-4 animate-fade-in"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-modal-title"
-        className="relative w-full max-w-md bg-surface border border-border-c/10 rounded-xl p-6 shadow-2xl"
+        className="ui-card relative w-full max-w-md p-6 shadow-2xl"
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-5 text-gold text-2xl leading-none hover:text-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+          className="absolute top-4 right-5 ui-muted hover:text-text text-2xl leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ui-accent)] rounded"
           aria-label="Close contact form"
         >
           &times;
         </button>
-        <h2 id="contact-modal-title" className="text-2xl font-bold text-gold mb-5">
+        <h2 id="contact-modal-title" className="text-xl font-bold text-text mb-1">
           Contact Me
         </h2>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <p className="ui-muted text-sm mb-5">Send a quick message and I will get back to you soon.</p>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
           <input
             ref={nameInputRef}
             type="text"
@@ -99,7 +100,7 @@ Message: ${message.trim()}
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="bg-bg border border-border-c/10 rounded-lg px-4 py-3 text-text placeholder-text/40 focus:outline-none focus:ring-2 focus:ring-gold"
+            className="ui-input px-4 py-2.5 text-sm"
           />
           <input
             type="email"
@@ -108,7 +109,7 @@ Message: ${message.trim()}
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="bg-bg border border-border-c/10 rounded-lg px-4 py-3 text-text placeholder-text/40 focus:outline-none focus:ring-2 focus:ring-gold"
+            className="ui-input px-4 py-2.5 text-sm"
           />
           <textarea
             placeholder="Your Message"
@@ -117,14 +118,14 @@ Message: ${message.trim()}
             required
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="bg-bg border border-border-c/10 rounded-lg px-4 py-3 text-text placeholder-text/40 focus:outline-none focus:ring-2 focus:ring-gold resize-none"
+            className="ui-input px-4 py-2.5 text-sm resize-none"
           ></textarea>
           <button
             type="submit"
             disabled={sending}
-            className="bg-gold-gradient text-inkfixed font-semibold rounded-lg py-3 hover:brightness-110 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+            className="btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            {sending ? 'Sending...' : 'Send'}
+            {sending ? 'Sending...' : 'Send Message'}
           </button>
         </form>
       </div>
