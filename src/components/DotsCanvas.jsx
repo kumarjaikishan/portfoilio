@@ -20,7 +20,6 @@ const PALETTES = {
   },
 }
 
-const RING_SEGMENTS = 56
 const FOV = 600
 const ANGLE_X = 0.1
 const COS_X = Math.cos(ANGLE_X)
@@ -194,17 +193,34 @@ export default function DotsCanvas({ theme = 'dark' }) {
       const vx = vAxis.x * cScale
       const vy = vAxis.y * cScale
 
+      // Compute the exact analytical 2D ellipse of the projected circle
+      // p(t) = center + u*cos(t) + v*sin(t) via the eigen-decomposition of M*M^T.
+      // Using ctx.ellipse + round caps/joins completely eliminates the sharp
+      // miter-join spike/glitch when the ring rotates edge-on into a thin line.
+      const a = ux * ux + vx * vx
+      const b = ux * uy + vx * vy
+      const d = uy * uy + vy * vy
+      const trace = a + d
+      const diff = a - d
+      const disc = Math.sqrt(diff * diff + 4 * b * b)
+      const rx = Math.sqrt(Math.max(0, (trace + disc) * 0.5))
+      const ry = Math.sqrt(Math.max(0, (trace - disc) * 0.5))
+      const rot = 0.5 * Math.atan2(2 * b, diff)
+
+      ctx.save()
+      ctx.lineJoin = 'round'
+      ctx.lineCap = 'round'
+
       ctx.beginPath()
-      for (let i = 0; i <= RING_SEGMENTS; i++) {
-        const a = (i / RING_SEGMENTS) * Math.PI * 2
-        const ca = Math.cos(a)
-        const sa = Math.sin(a)
-        const px = cpx + ux * ca + vx * sa
-        const py = cpy + uy * ca + vy * sa
-        if (i === 0) ctx.moveTo(px, py)
-        else ctx.lineTo(px, py)
+      if (ry < 0.5) {
+        // Perfectly edge-on: draw a clean rounded segment instead of a degenerate ellipse
+        const dx = Math.cos(rot) * rx
+        const dy = Math.sin(rot) * rx
+        ctx.moveTo(cpx - dx, cpy - dy)
+        ctx.lineTo(cpx + dx, cpy + dy)
+      } else {
+        ctx.ellipse(cpx, cpy, rx, ry, rot, 0, Math.PI * 2)
       }
-      ctx.closePath()
 
       ctx.lineWidth = 6
       ctx.strokeStyle = palette.haloOuter
@@ -212,6 +228,7 @@ export default function DotsCanvas({ theme = 'dark' }) {
       ctx.lineWidth = 2.5
       ctx.strokeStyle = palette.haloInner
       ctx.stroke()
+      ctx.restore()
 
       // ---- 2. Spherical star field with differential rotation --------------
       for (let i = 0; i < particleCount; i++) {
