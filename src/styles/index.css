@@ -10,8 +10,6 @@
   --color-surface-3: 38 37 46;
   --color-text: 255 255 255;
   --color-border: 255 255 255;
-
-  --canvas-fade: rgba(8, 8, 10, 0.55);
 }
 
 [data-theme='light'] {
@@ -21,8 +19,6 @@
   --color-surface-3: 236 229 214;
   --color-text: 26 20 12;
   --color-border: 26 20 12;
-
-  --canvas-fade: rgba(250, 247, 240, 0.5);
 }
 
 html {
@@ -60,9 +56,33 @@ body {
   @apply opacity-100 animate-fade-in-up;
 }
 
-/* progress bar fill transition (skills section) */
+/* skill progress bar fills smoothly once its .reveal ancestor enters view */
 .skill-bar {
-  transition: width 1.2s ease;
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in-view .skill-bar {
+  width: var(--skill-width);
+}
+
+/* respect reduced motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+  }
+  .reveal.in-view {
+    animation: none !important;
+  }
+  .skill-bar {
+    width: var(--skill-width);
+    transition: none;
+  }
+  .text-shimmer {
+    animation: none;
+  }
 }
 
 body.no-scroll {
@@ -87,9 +107,14 @@ body.no-scroll {
   animation: shimmer 6s linear infinite;
 }
 
+/* Staggered reveal animation delay via CSS custom property (does not affect hover transitions) */
+.reveal.in-view[style*='--reveal-delay'] {
+  animation-delay: var(--reveal-delay);
+}
+
 /* Frosted glass card used across the redesigned UI */
 .glass-card {
-  @apply bg-surface/70 border border-border-c/10 backdrop-blur-xl;
+  @apply bg-surface/80 border border-border-c/10 backdrop-blur-md;
 }
 
 /* Primary gradient CTA button */

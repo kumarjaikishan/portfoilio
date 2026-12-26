@@ -1,3 +1,5 @@
+import Icon from './Icon.jsx'
+
 export default function ThemeToggle({ theme, onToggle, className = '' }) {
   const isDark = theme === 'dark'
 
@@ -16,14 +18,8 @@ export default function ThemeToggle({ theme, onToggle, className = '' }) {
       <span className="sr-only">Toggle theme</span>
 
       {/* Track icons */}
-      <i
-        className="fa fa-moon-o absolute left-[7px] text-[11px] text-nebula-soft"
-        aria-hidden="true"
-      ></i>
-      <i
-        className="fa fa-sun-o absolute right-[7px] text-[12px] text-inkfixed/70"
-        aria-hidden="true"
-      ></i>
+      <Icon name="moon" className="w-3 h-3 absolute left-[7px] text-nebula-soft" />
+      <Icon name="sun" className="w-3.5 h-3.5 absolute right-[7px] text-inkfixed/70" />
 
       {/* Knob */}
       <span
@@ -31,10 +27,10 @@ export default function ThemeToggle({ theme, onToggle, className = '' }) {
           isDark ? 'translate-x-[6px]' : 'translate-x-[38px]'
         }`}
       >
-        <i
-          className={`fa ${isDark ? 'fa-moon-o text-nebula' : 'fa-sun-o text-gold-dark'} text-[11px]`}
-          aria-hidden="true"
-        ></i>
+        <Icon
+          name={isDark ? 'moon' : 'sun'}
+          className={`w-3 h-3 ${isDark ? 'text-nebula' : 'text-gold-dark'}`}
+        />
       </span>
     </button>
   )

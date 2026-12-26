@@ -21,12 +21,6 @@ export default {
         'border-c': 'rgb(var(--color-border) / <alpha-value>)',
         // Fixed (non-theme-reactive) dark ink — used for text sitting on gold surfaces
         inkfixed: '#160f04',
-        // Legacy alias kept for safety
-        ink: {
-          DEFAULT: '#0a0a0a',
-          soft: '#141414',
-          card: '#1a1a1a',
-        },
         gold: {
           DEFAULT: '#f5a623',
           light: '#ffd482',
@@ -57,14 +51,6 @@ export default {
           '0%': { opacity: 0 },
           '100%': { opacity: 1 },
         },
-        loaderDash: {
-          '0%': { strokeDasharray: '1, 200', strokeDashoffset: '0' },
-          '50%': { strokeDasharray: '89, 200', strokeDashoffset: '-35' },
-          '100%': { strokeDasharray: '89, 200', strokeDashoffset: '-124' },
-        },
-        spin2s: {
-          '100%': { transform: 'rotate(360deg)' },
-        },
         floatSlow: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-14px)' },
@@ -81,8 +67,6 @@ export default {
       animation: {
         'fade-in-up': 'fadeInUp .8s cubic-bezier(0.39, 0.575, 0.565, 1) both',
         'fade-in': 'fadeIn .3s ease both',
-        'loader-dash': 'loaderDash 1.5s ease-in-out infinite',
-        'loader-spin': 'spin2s 2s linear infinite',
         'float-slow': 'floatSlow 6s ease-in-out infinite',
         'glow-pulse': 'glowPulse 5s ease-in-out infinite',
         shimmer: 'shimmer 3s linear infinite',

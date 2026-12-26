@@ -1,3 +1,8 @@
+import Icon from './Icon.jsx'
+
+const HERO_IMG =
+  'https://res.cloudinary.com/dusxlxlvm/image/upload/f_auto,q_auto,w_900/v1761291228/personal/Generated_Image_October_15_2025_-_9_12PM-Picsart-AiImageEnhancer_1_1_txq0c6.webp'
+
 const stats = [
   { value: '3+', label: 'Live Projects Shipped' },
   { value: '8+', label: 'Core Technologies' },
@@ -12,7 +17,7 @@ export default function Hero() {
     >
       {/* Single Soft Ambient Gold Highlight Shadow */}
       <div
-        className="absolute -top-24 left-1/12 w-[32rem] h-[32rem] rounded-full bg-gold/10 blur-[140px] pointer-events-none -z-10 animate-glow-pulse"
+        className="absolute -top-24 left-[8%] w-[32rem] h-[32rem] rounded-full bg-gold/10 blur-[140px] pointer-events-none -z-10 animate-glow-pulse"
         aria-hidden="true"
       />
 
@@ -22,8 +27,12 @@ export default function Hero() {
           <div className="md:hidden flex flex-col items-center justify-center mb-6">
             <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden bg-amber-400 relative flex items-center justify-center shadow-xl mb-4">
               <img
-                src="https://res.cloudinary.com/dusxlxlvm/image/upload/v1761291228/personal/Generated_Image_October_15_2025_-_9_12PM-Picsart-AiImageEnhancer_1_1_txq0c6.webp"
+                src={HERO_IMG}
                 alt="Jai Kishan Kumar - Full Stack MERN Developer"
+                width={192}
+                height={192}
+                decoding="async"
+                fetchPriority="high"
                 className="w-full h-full object-cover object-top scale-[1.55] pt-2"
               />
             </div>
@@ -50,7 +59,7 @@ export default function Hero() {
             <a
               href="https://www.linkedin.com/in/dev-kishan/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="btn-gold"
             >
               LinkedIn
@@ -58,7 +67,7 @@ export default function Hero() {
             <a
               href="https://github.com/kumarjaikishan"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="btn-outline"
             >
               My Works
@@ -78,32 +87,36 @@ export default function Hero() {
         {/* Desktop-only Hero Image Column (>= md) */}
         <div className="hidden md:flex justify-end items-end md:col-span-5 lg:col-span-5 pointer-events-auto relative leading-none">
           <img
-            src="https://res.cloudinary.com/dusxlxlvm/image/upload/v1761291228/personal/Generated_Image_October_15_2025_-_9_12PM-Picsart-AiImageEnhancer_1_1_txq0c6.webp"
+            src={HERO_IMG}
             alt="Jai Kishan Kumar - Full Stack MERN Developer"
+            width={560}
+            height={720}
+            decoding="async"
+            fetchPriority="high"
             className="max-h-[640px] lg:max-h-[680px] xl:max-h-[720px] 2xl:max-h-[760px] w-auto object-contain drop-shadow-2xl scale-105 block origin-bottom transition-all duration-300 relative z-10"
           />
         </div>
       </div>
 
       {/* Vertical Social Links on Right Side */}
-      <div className="pointer-events-auto absolute right-4 sm:right-8 lg:right-12 bottom-4 sm:bottom-18 z-20 flex flex-col gap-3 sm:gap-4 items-center">
+      <div className="pointer-events-auto absolute right-4 sm:right-8 lg:right-12 bottom-4 sm:bottom-20 z-20 flex flex-col gap-3 sm:gap-4 items-center">
         <a
           href="https://www.linkedin.com/in/dev-kishan/"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           aria-label="LinkedIn"
           className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-surface/80 border border-border-c/15 backdrop-blur-md flex items-center justify-center text-text/80 hover:text-gold hover:border-gold hover:bg-surface hover:scale-110 transition-all duration-300 shadow-md"
         >
-          <i className="fa fa-linkedin text-base sm:text-lg" aria-hidden="true"></i>
+          <Icon name="linkedin" className="w-4 h-4 sm:w-5 sm:h-5" />
         </a>
         <a
           href="https://github.com/kumarjaikishan"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           aria-label="GitHub"
           className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-surface/80 border border-border-c/15 backdrop-blur-md flex items-center justify-center text-text/80 hover:text-gold hover:border-gold hover:bg-surface hover:scale-110 transition-all duration-300 shadow-md"
         >
-          <i className="fa fa-github text-base sm:text-lg" aria-hidden="true"></i>
+          <Icon name="github" className="w-4 h-4 sm:w-5 sm:h-5" />
         </a>
       </div>
 

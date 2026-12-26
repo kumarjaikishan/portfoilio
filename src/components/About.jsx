@@ -31,8 +31,12 @@ export default function About() {
             <div className="w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1 bg-gold-gradient shrink-0 shadow-xl shadow-gold/25 ring-4 ring-gold/20 flex items-center justify-center">
               <div className="w-full h-full rounded-full overflow-hidden bg-surface relative flex items-center justify-center">
                 <img
-                  src="https://res.cloudinary.com/dusxlxlvm/image/upload/v1786987767/portfolio/kishan_professional_faffkj.webp"
+                  src="https://res.cloudinary.com/dusxlxlvm/image/upload/f_auto,q_auto,w_400/v1786987767/portfolio/kishan_professional_faffkj.webp"
                   alt="Jai Kishan Kumar - MERN Developer Profile Photo"
+                  width={160}
+                  height={160}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top scale-[1.45] translate-y-2"
                 />
               </div>
@@ -68,7 +72,7 @@ export default function About() {
                 <div className="w-full h-2.5 bg-surface3 rounded-full overflow-hidden">
                   <div
                     className="skill-bar h-full bg-gold-gradient rounded-full"
-                    style={{ width: `${s.value}%` }}
+                    style={{ '--skill-width': `${s.value}%` }}
                   ></div>
                 </div>
               </div>

@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
 import Services from './components/Services.jsx'
 import Projects from './components/Projects.jsx'
-import Education from './components/Education.jsx'
 import Resume from './components/Resume.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
@@ -20,10 +19,16 @@ export default function App() {
   const [modalOpen, setModalOpen] = useState(false)
   const [toast, setToast] = useState({ visible: false, message: '', type: 'success' })
   const { theme, toggleTheme } = useTheme()
+  const toastTimerRef = useRef(null)
 
-  // hide the loader after initial intro animation
+  // brief intro transition without blocking LCP for over a second
   useEffect(() => {
-    const timer = setTimeout(() => setLoaderHidden(true), 1200)
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) {
+      setLoaderHidden(true)
+      return
+    }
+    const timer = setTimeout(() => setLoaderHidden(true), 250)
     return () => clearTimeout(timer)
   }, [])
 
@@ -32,12 +37,23 @@ export default function App() {
 
   useEffect(() => {
     document.body.classList.toggle('no-scroll', modalOpen)
+    return () => document.body.classList.remove('no-scroll')
   }, [modalOpen])
 
-  const showToast = (message, type = 'success', duration = 3000) => {
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current)
+    }
+  }, [])
+
+  const showToast = useCallback((message, type = 'success', duration = 3000) => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current)
     setToast({ visible: true, message, type })
-    setTimeout(() => setToast((t) => ({ ...t, visible: false })), duration)
-  }
+    toastTimerRef.current = setTimeout(() => {
+      setToast((t) => ({ ...t, visible: false }))
+      toastTimerRef.current = null
+    }, duration)
+  }, [])
 
   const handleCopy = (text) => {
     if (navigator.clipboard && window.isSecureContext) {
@@ -75,7 +91,6 @@ export default function App() {
       <About />
       <Services />
       <Projects onCopy={handleCopy} />
-      {/* <Education /> */}
       <Resume />
       <Contact onOpenModal={() => setModalOpen(true)} />
       <Footer />

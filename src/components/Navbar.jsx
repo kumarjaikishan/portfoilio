@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import ThemeToggle from './ThemeToggle.jsx'
+import Icon from './Icon.jsx'
 
 const links = [
   { href: '#home-section', label: 'Home' },
   { href: '#about-section', label: 'About' },
   { href: '#services-section', label: 'Services' },
   { href: '#project-section', label: 'Projects' },
-  { href: '#education-section', label: 'Education' },
   { href: '#resume-section', label: 'Resume' },
   { href: '#contact-section', label: 'Contact' },
 ]
@@ -18,8 +18,10 @@ export default function Navbar({ theme, onToggleTheme }) {
 
   useEffect(() => {
     const sectionIds = links.map((l) => l.href.substring(1))
+    let rafId = null
 
-    const onScroll = () => {
+    const update = () => {
+      rafId = null
       setScrolled(window.scrollY > 40)
 
       const scrollPosition = window.scrollY + 180
@@ -33,19 +35,26 @@ export default function Navbar({ theme, onToggleTheme }) {
       }
     }
 
-    window.addEventListener('scroll', onScroll)
-    onScroll()
-    return () => window.removeEventListener('scroll', onScroll)
+    const onScroll = () => {
+      if (rafId === null) rafId = requestAnimationFrame(update)
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    update()
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (rafId !== null) cancelAnimationFrame(rafId)
+    }
   }, [])
 
   return (
     <nav
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b ${
-        scrolled ? 'bg-bg/85 backdrop-blur-md border-border-c/10 py-3' : 'bg-transparent border-transparent py-5'
+        scrolled ? 'bg-bg/90 backdrop-blur-md border-border-c/10 py-3' : 'bg-transparent border-transparent py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4">
-        <a href="#home-section" className="text-2xl font-black tracking-wider text-text shrink-0">
+        <a href="#home-section" className="text-2xl font-extrabold tracking-wider text-text shrink-0">
           Jai <span className="text-gradient-gold">Kishan</span>
         </a>
 
@@ -53,13 +62,13 @@ export default function Navbar({ theme, onToggleTheme }) {
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button
             type="button"
-            className="text-text text-2xl"
+            className="text-text p-1"
             aria-controls="ftco-nav"
             aria-expanded={open}
             aria-label="Toggle navigation"
             onClick={() => setOpen((o) => !o)}
           >
-            <i className={`fa ${open ? 'fa-times' : 'fa-bars'}`} aria-hidden="true"></i>
+            <Icon name={open ? 'times' : 'bars'} className="w-6 h-6" />
           </button>
         </div>
 
@@ -75,10 +84,11 @@ export default function Navbar({ theme, onToggleTheme }) {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className={`block py-1 md:py-0 transition-all font-medium text-sm sm:text-base ${
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`block py-1 md:py-0.5 border-b-2 transition-colors font-medium text-sm sm:text-base ${
                     isActive
-                      ? 'text-gold border-b-2 border-gold pb-0.5 font-bold'
-                      : 'text-text/75 hover:text-gold'
+                      ? 'text-gold border-gold font-bold'
+                      : 'text-text/75 border-transparent hover:text-gold'
                   }`}
                   onClick={() => setOpen(false)}
                 >

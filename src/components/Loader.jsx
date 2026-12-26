@@ -1,7 +1,7 @@
 export default function Loader({ hidden }) {
   return (
     <div
-      className={`fixed inset-0 z-[9999] bg-bg flex flex-col items-center justify-center transition-all duration-700 ${
+      className={`fixed inset-0 z-[9999] bg-bg flex flex-col items-center justify-center transition-all duration-300 ${
         hidden ? 'opacity-0 invisible pointer-events-none scale-105' : 'opacity-100 visible scale-100'
       }`}
     >
@@ -10,10 +10,10 @@ export default function Loader({ hidden }) {
 
       {/* Main Content Card */}
       <div className="relative flex flex-col items-center text-center px-6">
-        {/* Title */}
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-text tracking-tight mb-2">
+        {/* Title (not an h1 so Hero owns the page's single h1) */}
+        <p className="text-2xl sm:text-4xl font-extrabold text-text tracking-tight mb-2">
           Jai Kishan <span className="text-gradient-gold">Kumar</span>
-        </h1>
+        </p>
 
         {/* Subtitle */}
         <p className="text-xs sm:text-sm uppercase tracking-[0.35em] text-text/60 font-medium mb-8">

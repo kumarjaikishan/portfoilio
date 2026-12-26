@@ -1,4 +1,8 @@
 import SectionHeader from './SectionHeader.jsx'
+import Icon from './Icon.jsx'
+
+const RESUME_URL =
+  'https://raw.githubusercontent.com/kumarjaikishan/resume/main/Jai%20kishan%20Resume.pdf'
 
 export default function Resume() {
   return (
@@ -14,11 +18,12 @@ export default function Resume() {
         {/* Download CV Button */}
         <div className="reveal text-center">
           <a
-            href="https://raw.githubusercontent.com/kumarjaikishan/resume/main/Jai kishan Resume.pdf"
-            download="Jai kishan Resume.pdf"
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-gold"
           >
-            <i className="fa fa-cloud-download text-sm" aria-hidden="true"></i> DOWNLOAD CV
+            <Icon name="cloudDownload" className="w-4 h-4" /> DOWNLOAD CV
           </a>
         </div>
       </div>
